@@ -1,0 +1,228 @@
+1. Start the mongodb server
+
+a. create C:\data\db folder
+
+cd C:\Program Files\MongoDB\Server\6.0\bin
+type mongod
+
+2. Connect through the client
+open another terminal
+
+cd C:\Program Files\MongoDB\Server\6.0\bin
+type mongosh
+
+4. List the databases
+show dbs
+
+4. Create a new database
+use nosqldemo
+
+5. To list the collections
+
+show collections
+
+6. To create product collection
+db.createCollection('products')
+
+7. Insert one document
+ db.products.insertOne({name:'genz samsung smart phone',supplier:'samsung',price:45000})
+
+8. db.products.find()
+
+9. Insert many documents
+
+db.products.insertMany([{name:'nokia smart phone',supplier:'nokia',price:55000},{name:'vivo smart phone',supplier:'vivo',price:60000}])
+
+10 Display documents with formatting 
+db.products.find().pretty()
+
+11. Update
+ db.products.updateOne({_id:ObjectId("66a73cbfcca65a5351ed36e1")},
+{$set:{price:65000}})
+
+12. Remove
+db.products.deleteOne({_id:ObjectId("66a73cbfcca65a5351ed36e1")})
+
+13. project.. like select
+db.products.find({},{name:1,price:1})
+
+14. sort
+<order>: Sorting order. Use 1 for ascending and -1 for descending.
+db.products.find({}).sort({price:1})
+
+
+15. Reference based example
+
+Here is a complete MongoDB reference-based example for Product + Seller relationship using separate collections.
+
+Scenario
+
+We will create:
+
+sellers collection
+products collection
+
+The product document will store:
+
+"seller_id"
+
+This acts as a reference to the seller document.
+
+Step 1 — Create Database
+use amazon_ecommerce
+Step 2 — Create Sellers Collection
+Insert Seller Documents
+db.sellers.insertMany([
+{
+   _id: "seller_101",
+   seller_name: "ABC Electronics",
+   email: "abc@gmail.com",
+   phone: "+91-9876543210",
+   rating: 4.7,
+   address: {
+      city: "Bengaluru",
+      state: "Karnataka"
+   }
+},
+{
+   _id: "seller_102",
+   seller_name: "Mobile World",
+   email: "mobileworld@gmail.com",
+   phone: "+91-9999999999",
+   rating: 4.5,
+   address: {
+      city: "Mumbai",
+      state: "Maharashtra"
+   }
+}
+])
+Step 3 — Create Products Collection
+Insert Product Documents with Seller Reference
+db.products.insertMany([
+{
+   _id: "prod_501",
+   product_name: "Samsung Galaxy S24",
+   brand: "Samsung",
+   price: 74999,
+   stock: 50,
+   seller_id: "seller_101",
+   specifications: {
+      ram: "8GB",
+      storage: "256GB",
+      color: "Black"
+   }
+},
+{
+   _id: "prod_502",
+   product_name: "iPhone 15",
+   brand: "Apple",
+   price: 89999,
+   stock: 30,
+   seller_id: "seller_102",
+   specifications: {
+      ram: "6GB",
+      storage: "128GB",
+      color: "Blue"
+   }
+}
+])
+Step 4 — View Products
+db.products.find().pretty()
+Step 5 — View Sellers
+db.sellers.find().pretty()
+Step 6 — Find Seller of a Product
+
+Suppose we want seller details for:
+
+"seller_id": "seller_101"
+
+Use:
+
+db.sellers.findOne({
+   _id: "seller_101"
+})
+Step 7 — Join Products with Sellers using $lookup
+
+This is similar to SQL JOIN.
+
+db.products.aggregate([
+{
+   $lookup: {
+      from: "sellers",
+      localField: "seller_id",
+      foreignField: "_id",
+      as: "seller_details"
+   }
+}
+])
+Sample Output
+{
+   "_id": "prod_501",
+   "product_name": "Samsung Galaxy S24",
+   "price": 74999,
+   "seller_id": "seller_101",
+   "seller_details": [
+      {
+         "_id": "seller_101",
+         "seller_name": "ABC Electronics",
+         "rating": 4.7
+      }
+   ]
+}
+Step 8 — Pretty Format Output
+db.products.aggregate([
+{
+   $lookup: {
+      from: "sellers",
+      localField: "seller_id",
+      foreignField: "_id",
+      as: "seller_details"
+   }
+}
+]).pretty()
+
+
+
+16. Embedding
+
+In MongoDB, embedding means storing related data inside the same document as nested objects or arrays.
+
+Embedding is useful when:
+
+Data is closely related
+Data is frequently accessed together
+Relationship is usually one-to-one or one-to-few
+
+db.orders.insertOne({
+   customer_name: "Ravi Kumar",
+   order_date: "2026-05-15",
+
+   shipping_address: {
+      city: "Bengaluru",
+      state: "Karnataka",
+      pincode: "560001"
+   },
+
+   items: [
+      {
+         product_name: "Samsung Galaxy S24",
+         quantity: 1,
+         price: 74999
+      },
+      {
+         product_name: "Phone Case",
+         quantity: 2,
+         price: 499
+      }
+   ],
+
+   payment: {
+      method: "UPI",
+      status: "Success"
+   }
+})
+
+
+
+
+
