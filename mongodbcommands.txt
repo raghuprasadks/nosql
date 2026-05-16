@@ -45,10 +45,18 @@ db.products.deleteOne({_id:ObjectId("66a73cbfcca65a5351ed36e1")})
 
 13. project.. like select
 db.products.find({},{name:1,price:1})
+select * from products
+select name,price from products
 
 14. sort
 <order>: Sorting order. Use 1 for ascending and -1 for descending.
 db.products.find({}).sort({price:1})
+
+1
+select * from products order by price asc
+
+-1
+select * from products order by price des
 
 
 15. Reference based example

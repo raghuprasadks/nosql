@@ -1,0 +1,201 @@
+Database Management System (DBMS)
+Specialized software
+
+Sign Up - Amazon
+
+CRUD operation
+
+RDBMS -Relational database management    	system
+
+1.Oracle
+2.mySQL
+3.Postgres
+4.sybase
+5.db2
+6.MsSQL
+
+ACID properties
+
+Primary key - Foreign key 
+
+1.Sign up to a ecommerce website
+2.Searching for a product
+3.Buying a product
+
+=>Ecomdb
+
+Tables required
+
+1.Customer - 	Id,name,mobile,email,location
+	Id - Primary key
+2.Product - ProductId,name,Description,Brand,Price
+ 
+3.Seller -
+ 
+4.Payment -
+
+5.Orders - OrderId,Date and Time,Orderdproducts,customerId,
+Quantity
+Transactional Databases
+
+Order,Orderdetails
+
+Order - orderId(Pk),OrderDate,CustomerId(Fk),
+TotalAmount,OrderStatus
+
+OrderDetails - OrderDetailId,OrderId(Fk),ProductId(Fk),Quantity,Price,Amount,OrderStatus
+
+NoSQL - Not only SQL
+
+
+Mongodb
+download mongodb community edition
+
+mongodb server
+compass client
+services
+
+Hands-on
+1. Verify mongodbserver is running
+2. open mongodb compass
+3. Create connection demodb
+4. create mongodbdemo database
+5. create test collection
+6. click on open mongodb shell
+
+commands:
+1. To create a database/use an existing database
+
+use <databasename>
+use mongodbdemo
+
+2. list existing collections
+show collections
+
+3. create a collection
+db.createCollection("student")
+4. Insert document into a collection
+
+
+db.student.insertOne({name:"raghu",
+mobile:9845547471,
+email:"prasadraghuks@gmail.com",
+location:"Bengaluru"})
+
+Java Script Object
+{
+name:"raghu",
+mobile:9845547471,
+email:"prasadraghuks@gmail.com",
+location:"Bengaluru"
+}
+
+db.student.insertMany([
+{
+name:"ravi",
+mobile:9845547472,
+email:"ravi@gmail.com",
+location:"Bengaluru"
+},
+{
+name:"rekha",
+mobile:9845547473,
+email:"rekha@gmail.com",
+location:"Mysuru"},
+])
+
+5. Display document inserted (select * from student)
+db.student.find()
+
+_id
+
+6. Search for documents where location is Bengaluru
+
+db.student.find({location:"Bengaluru"})
+
+
+www.kaushalya.tech
+git
+repositories
+NoSQL
+download ppt and commands file
+
+7. Update location of a student ravi from Bengaluru to
+Hubli
+db.student.updateOne({_id: ObjectId('6a06c1adfb54c618037407e6')},{$set:{location: 'Hubli'}})
+8. Delete ravi from the document
+db.student.deleteOne({_id: ObjectId('6a06c1adfb54c618037407e6')})
+
+embedding
+referencing - primary key,foreign key
+customer
+address
+db.customer.insertOne(
+{
+name:"ravi",
+mobile:488484,
+email:"ravi@gmail.com",
+address:{
+"hname":"Shashi",
+"address1":"1st cross",
+"address2":"Xyz extension",
+"location":"Hebbal",
+"city":"Bengaluru",
+"pincode":560064
+},
+frequentlyboughtitems:["mobile","headphone","laptop"]
+}
+)
+
+
+eKaushalya\
+MERN
+MongoDB
+Express
+React
+Node.js
+AI - OpenAI
+
+Udemy
+AI
+MCQ - AI
+AI agent - interview
+
+ekaushalya.kaushalya.tech
+logi0n
+create an account
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
